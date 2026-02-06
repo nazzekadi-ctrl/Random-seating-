@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Рассадка класса</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>Рассадка класса</h1>
+
+  <div class="controls">
+    <button id="btn-shuffle">🎲 Рандомная рассадка</button>
+    <button id="btn-pick">👤 Выбрать ученика</button>
+    <button id="btn-pairs">👥 На пары</button>
+    <button id="btn-triples">👥 На тройки</button>
+    <button id="btn-reset">🔄 Сброс</button>
+    <button id="btn-lock">🔓 Режим учителя</button>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- ЛЕВАЯ ЧАСТЬ: КАБИНЕТ -->
+  <section class="left">
+
+    <div class="board">Доска</div>
+
+    <div class="teacher-zone">
+      <div class="teacher-item sink">🖥️</div>
+      <div class="teacher-item table">Демонстрационный стол</div>
+      <div class="teacher-item pc">🧪</div>
+    </div>
+
+    <div id="classroom" class="classroom"></div>
+    <div id="groupsArea" class="groups-area"></div>
+
+
+  </section>
+
+  <!-- ПРАВАЯ ЧАСТЬ: УПРАВЛЕНИЕ -->
+  <aside class="right">
+
+    <h2>Управление</h2>
+
+    <!-- КЛАСС + ЭКСПОРТ / ИМПОРТ -->
+    <div class="card admin-only">
+      <div class="card-title">Класс</div>
+
+      <div class="small-controls">
+        <select id="classSelect">
+          <option value="7A">7A</option>
+          <option value="7B">7B</option>
+          <option value="7D">7D</option>
+          <option value="9A">9A</option>
+          <option value="9C">9C</option>
+          <option value="9G">9G</option>
+        </select>
+        <button id="btn-add-class">➕ Добавить</button>
+      </div>
+
+      <div class="small-controls">
+        <button id="btn-export">📤 Экспорт</button>
+        <button id="btn-import">📥 Импорт</button>
+        <input id="importFile" type="file" accept="application/json" style="display:none;">
+      </div>
+
+      <div class="hint">
+        Экспорт / импорт переносит все классы и списки.
+      </div>
+    </div>
+
+    <!-- СПИСОК УЧЕНИКОВ (ТОЛЬКО ДЛЯ УЧИТЕЛЯ) -->
+    <div class="admin-only">
+      <h2>Список учеников</h2>
+
+      <textarea
+        id="studentsInput"
+        rows="12"
+        placeholder="Вставь список учеников, по одному в строке">
+      </textarea>
+
+      <div class="small-controls">
+        <button id="btn-save">💾 Сохранить список</button>
+        <button id="btn-clear">🧹 Очистить</button>
+      </div>
+    </div>
+
+    <!-- РЕЗУЛЬТАТ -->
+    <div class="card">
+      <div class="card-title">Результат</div>
+
+      <div id="teamsOutput" class="teams">—</div>
+
+      
+    </div>
+
+  </aside>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
